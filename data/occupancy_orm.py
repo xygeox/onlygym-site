@@ -1,7 +1,12 @@
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from sqlalchemy import Column, Integer, DateTime
 from .db_sessions import Base
 
+
+TZ_PLUS_5 = timezone(timedelta(hours=5))
+
+def now_utc5():
+    return datetime.now(TZ_PLUS_5)
 
 class Occupancy(Base):
     __tablename__ = 'occupancy'
