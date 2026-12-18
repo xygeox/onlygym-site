@@ -71,10 +71,10 @@
     <div class="card mt-4 mb-4">
         <div class="card-body">
 
-            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">  <!-- разбиение на две колонки -->
+            <div class="row g-4">  <!-- создает сетку -->
 
             {% for p in posts %}
-                <div style="min-width: 0;">
+                <div class="col-12 md:col-6"> <!-- задает разное отображение на телефоне и мониторе -->
                     {% if p.image_url %}
                         <img src="{{ p.image_url }}" class="rounded mb-2" style="height: 250px; width: auto; max-width: 100%; display: block;" alt="Описание">
                     {% endif %}
