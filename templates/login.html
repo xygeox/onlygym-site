@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <title>ONLYGYM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+    <main class="form-signin w-100 m-auto mt-5" style="max-width: 330px;">
+        <form method="post" action="/login">
+            <h1 class="h3 mb-3 fw-normal">Вход для администратора</h1>
+            <div class="form-floating mb-2"><label for="floatingInput">Логин</label><input type="text"
+                                                                                           class="form-control"
+                                                                                           id="floatingInput"
+                                                                                           placeholder="login"
+                                                                                           name="login" required>
+            </div>
+            <div class="form-floating mb-3"><label for="floatingPassword">Пароль</label><input type="password" required
+                                                                                            class="form-control"
+                                                                                            id="floatingPassword"
+                                                                                            placeholder="Password"
+                                                                                            name="password"></div>
+            <button class="btn-solid theme-danger w-100 py-2" type="submit">Sign in</button>
+    </form>
+    </main>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>

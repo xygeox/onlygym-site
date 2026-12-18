@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <title>ONLYGYM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="container py-4">
+    <h1 class="font-dela mb-3">ТРЕНАЖЁРНЫЙ ЗАЛ ONLYGYM</h1>
+
+    <h2>О нас</h2>
+    <div class="card mb-6">
+        <div class="card-body">
+            <h4>Адрес</h4>
+            <p>{{ gym_info.address }}</p>
+            <h4>Время работы</h4>
+            {% for d in gym_info.schedule %}
+            <p>{{ d }}</p>
+            {% endfor %}
+
+            <h4>Цены</h4>
+            <ul class="list-group">
+                {% for p in gym_info.prices %}
+                    <li class="list-group-item">{{ p.title }} {{ p.price }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>Контакты</h4>
+                <p>{{ gym_info.phone }}</p>
+                <a href="{{ gym_info.vk }}" target="_blank">Группа ВКонтакте</a>
+        </div>
+    </div>
+
+    <div class="card mb-6">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2"> <!-- две надписи в одну строку и в разные стороны  -->
+                <h5 class="mb-0">Сейчас в зале: {{ current_occupancy.count }} чел.</h5>
+                <span class="fg-{{ current_occupancy.color }} fw-bold">{{ current_occupancy.label }}</span>
+            </div>
+
+            <div class="thermometer-bar mb-3">
+                <div class="thermometer-mask" style="width: {{ 100 - current_occupancy.percent }}%;"></div>
+            </div>
+            <small class="text-secondary">Обновлено: {{ current_occupancy.updated_at }}</small>
+
+        </div>
+    </div>
+
+
+    {% if trainers %}
+        <h2>Наши тренеры</h2>
+        <div class="row g-3 mb-6"> <!-- отступы между карточками -->
+        {% for t in trainers %}
+            <div class="md:col-4"> <!-- размеры колонки -->
+                <div class="card h-100 "> <!-- размер карточки(% от размера колонки) -->
+                    <div class="card-body">
+                        <h5>{{ t.name }}</h5>
+                        <p>Личная тренировка — {{ t.price_solo_hour }} руб/ч</p>
+                        <p>Сплит тренировка — {{ t.price_split_hour }} руб/ч</p>
+                        <a href="/book/{{ t.id }}" class="btn-outline theme-danger">Записаться</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2>Интересное</h2>
+    <div class="card mt-4 mb-4">
+        <div class="card-body">
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">  <!-- разбиение на две колонки -->
+
+            {% for p in posts %}
+                <div style="min-width: 0;">
+                    {% if p.image_url %}
+                        <img src="{{ p.image_url }}" class="rounded mb-2" style="height: 250px; width: auto; max-width: 100%; display: block;" alt="Описание">
+                    {% endif %}
+
+                    <div>
+                        <button class="btn-outline theme-inverse" type="button" data-bs-toggle="collapse" data-bs-target="#post{{ p.id }}" aria-expanded="false" aria-controls="post{{ p.id }}">
+                            {{ p.title }}
+                        </button>
+                    </div>
+
+                    <div class="collapse mt-2" id="post{{ p.id }}">
+                        <div class="card card-body" style="white-space: pre-wrap; padding: 15px;">
+                            {{ p.text }}
+                            <a href="{{ p.post_url }}" target="_blank" rel="noopener noreferrer">Открыть в вк</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+
+    <a href="/admin" class="btn-outline theme-secondary">Панель администратора</a>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <title>ONLYGYM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container py-4">
+    <div class="card">
+        <h5 class="card-header">ᕦ(･ㅂ･)ᕤ</h5>
+        <div class="card-body">
+          <h3 class="card-title">Вы записаны!</h3>
+          <p class="card-text">{{ trainer.name }}</p>
+          <p class="card-text">{{ slot.dt.strftime('%d.%m.%Y в %H:%M') }}</p>
+          <p class="card-text">{{ booking.client_name }}</p>
+          <a href="/" class="btn-solid theme-danger">На главную</a>
+        </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+</body>
+</html>
