@@ -1,6 +1,8 @@
+import os
+
 ADMIN_LOGIN = "admin"
 ADMIN_PASSWORD = "onlygym59"
-VK_TOKEN = "e4139010e4139010e413901030e7554c9cee413e41390108f37610927db5c8852f7d8fc"
+VK_TOKEN = os.getenv("VK_TOKEN", "")
 VK_DOMAIN = "onlygym59"
 
 GYM_INFO = {
